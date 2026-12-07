@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | وعد</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23221A17'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23FAF6EF'%3Eو%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<!-- gate -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="brand" style="margin-bottom:18px"><b>وعد</b><small>WAAD</small></div>
+    <h1>لوحة التحكم</h1>
+    <p class="muted">دخول للمشرفين فقط</p>
+    <div class="auth-err" id="gateErr"></div>
+    <button class="google-btn" id="gateGoogle" style="margin-top:16px">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6.1C12.2 13.4 17.6 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.1h12.6c-.3 2.1-1.7 5.2-4.9 7.3l7.6 5.9c4.5-4.2 6.8-10.3 6.8-17.2Z"/><path fill="#FBBC05" d="M10.3 28.6a14.6 14.6 0 0 1 0-9.2l7.8-6.1a24 24 0 0 0 0 21.4l7.8-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.6-5.9c-2 1.4-4.8 2.4-8.4 2.4-6.4 0-11.8-3.9-13.7-9.9l-7.8 6.1C6.4 42.6 14.6 48 24 48Z"/></svg>
+      الدخول بحساب جوجل
+    </button>
+    <div class="or-line">أو بالبريد</div>
+    <form id="gateForm">
+      <div class="field"><input id="gEmail" type="email" placeholder="البريد الإلكتروني" dir="ltr" required></div>
+      <div class="field"><input id="gPass" type="password" placeholder="كلمة السر" dir="ltr" required></div>
+      <button class="btn btn-primary btn-block" type="submit">دخول</button>
+    </form>
+    <p class="auth-note">مش مشرف؟ <a href="index.html" style="color:var(--gold);font-weight:700">رجوع للمتجر</a></p>
+  </div>
+</div>
+
+<!-- app -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <div class="side-brand">
+      <b>وعد</b>
+      <span>لوحة التحكم</span>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <button data-sec="overview" aria-current="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg>
+        نظرة عامة
+      </button>
+      <button data-sec="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 4h12v16l-6-3-6 3z"/></svg>
+        الطلبات <span class="pill" id="ordersPill" hidden>0</span>
+      </button>
+      <button data-sec="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>
+        المنتجات
+      </button>
+      <button data-sec="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/></svg>
+        الإعدادات
+      </button>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" class="side-link">عرض المتجر ↗</a>
+      <button id="signOut" class="side-link">تسجيل الخروج</button>
+      <div class="who" id="who"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h1 id="secTitle">نظرة عامة</h1>
+      <div class="topbar-actions">
+        <span class="live" id="liveDot">متصل</span>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"><div class="sheet-grip"></div><div id="sheetBody"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
